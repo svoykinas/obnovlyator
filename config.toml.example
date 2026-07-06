@@ -1,0 +1,21 @@
+[database]
+server = "adm-program-102"
+reference = "ubd_dev"
+user = "Иванов Иван"
+password = "CHANGE_ME"
+
+[repository]
+url = "tcp://dev-1c-fs:1527/dns"
+user = "Svoykin.AS1"
+password = "CHANGE_ME"
+
+[schedule]
+auto_time = "07:00"
+deadline = "08:30"
+
+[platform]
+bin_dir = "C:\\Program Files\\1cv8\\8.3.23.1865\\bin"
+# smoke_epf = "C:\\Obnovlyator\\smoke_quit.epf"
+
+[service]
+api_port = 17845

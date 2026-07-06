@@ -1,0 +1,17 @@
+[package]
+name = "obnovlyator-ui"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "obnovlyator-ui"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+chrono = { workspace = true }
+eframe = { workspace = true }
+obnovlyator-common = { workspace = true }
+reqwest = { workspace = true, features = ["blocking"] }
+serde = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
