@@ -7,6 +7,10 @@ use tokio::process::Command;
 use tokio::time::timeout;
 use tracing::info;
 
+fn cli_value(key: &str, value: &str) -> String {
+    format!(r#"{key}"{value}""#)
+}
+
 pub async fn smoke_test(config: &AppConfig, step_timeout: Duration) -> Result<()> {
     if let Some(epf) = &config.platform.smoke_epf {
         run_enterprise_execute(config, epf, step_timeout).await
@@ -24,11 +28,12 @@ async fn run_enterprise_quit_command(config: &AppConfig, step_timeout: Duration)
     info!("smoke-test ENTERPRISE /C ЗавершитьРаботуСистемы");
 
     let mut child = Command::new(&exe)
+        .current_dir(&config.platform.bin_dir)
         .args([
             "ENTERPRISE",
-            &format!(r#"/S"{}";"#, config.database.connection_string()),
-            &format!(r#"/N"{}";"#, config.database.user),
-            &format!(r#"/P"{}";"#, config.database.password),
+            &cli_value("/S", &config.database.connection_string()),
+            &cli_value("/N", &config.database.user),
+            &cli_value("/P", &config.database.password),
             "/DisableStartupDialogs",
             "/DisableStartupMessages",
             r#"/C"ЗавершитьРаботуСистемы;""#,
@@ -63,14 +68,15 @@ async fn run_enterprise_execute(
     info!(epf = %epf.display(), "smoke-test ENTERPRISE /Execute");
 
     let mut child = Command::new(&exe)
+        .current_dir(&config.platform.bin_dir)
         .args([
             "ENTERPRISE",
-            &format!(r#"/S"{}";"#, config.database.connection_string()),
-            &format!(r#"/N"{}";"#, config.database.user),
-            &format!(r#"/P"{}";"#, config.database.password),
+            &cli_value("/S", &config.database.connection_string()),
+            &cli_value("/N", &config.database.user),
+            &cli_value("/P", &config.database.password),
             "/DisableStartupDialogs",
             "/DisableStartupMessages",
-            &format!(r#"/Execute"{}""#, epf.display()),
+            &cli_value("/Execute", &epf.to_string_lossy()),
         ])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

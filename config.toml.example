@@ -1,13 +1,15 @@
 [database]
-server = "adm-program-102"
-reference = "ubd_dev"
-user = "Иванов Иван"
+server = "my-1c-server"
+reference = "my_infobase"
+user = "Admin"
 password = "CHANGE_ME"
+ras_port = 1545
 
 [repository]
-url = "tcp://dev-1c-fs:1527/dns"
-user = "Svoykin.AS1"
+url = "tcp://repo-server:1527/repository"
+user = "repo_user"
 password = "CHANGE_ME"
+bind_before_update = false
 
 [schedule]
 auto_time = "07:00"

@@ -95,7 +95,7 @@ impl eframe::App for ObnovlyatorApp {
         }
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("Obnovlyator — ubd_dev");
+            ui.heading("Obnovlyator");
             ui.separator();
 
             ui.label(format!("Статус: {}", self.snapshot.status.label()));

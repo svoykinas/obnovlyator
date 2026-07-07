@@ -71,14 +71,14 @@ pub struct DatabaseConfig {
     pub reference: String,
     pub user: String,
     pub password: String,
+    #[serde(default)]
+    pub ras_port: Option<u16>,
 }
 
 impl DatabaseConfig {
+    /// Строка для DESIGNER/ENTERPRISE: `server\reference`
     pub fn connection_string(&self) -> String {
-        format!(
-            r#"Srvr="{}";Ref="{}";"#,
-            self.server, self.reference
-        )
+        format!(r"{}\{}", self.server, self.reference)
     }
 }
 
@@ -87,6 +87,8 @@ pub struct RepositoryConfig {
     pub url: String,
     pub user: String,
     pub password: String,
+    #[serde(default)]
+    pub bind_before_update: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

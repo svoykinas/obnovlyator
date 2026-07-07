@@ -129,6 +129,8 @@ impl UpdatePipeline {
 
         let step_timeout = Duration::from_secs(60 * 60);
 
+        // Для ежедневного обновления достаточно UpdateCfg с параметрами хранилища.
+        // Bind выполняется только если явно включён bind_before_update.
         bind_repository(&self.config, step_timeout).await?;
         update_from_repository(&self.config, step_timeout).await?;
         update_database(&self.config, step_timeout).await?;
